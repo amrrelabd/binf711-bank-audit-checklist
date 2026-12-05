@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cybersecurity Audit Checklist — Commercial Bank</title>
+<style>
+:root{
+  --navy:#0b1f3a; --navy2:#13315c; --ink:#1b2430; --muted:#5b6675; --line:#dfe4ec; --bg:#f3f5f9; --card:#fff;
+  --accent:#0f766e; --accent-soft:#e6f4f2;
+  --high:#b42318; --high-soft:#fdecea; --med:#b54708; --med-soft:#fef4e6; --low:#067647; --low-soft:#e8f6ee;
+  --imm:#b42318; --wk:#b54708; --mo:#175cd3; --mo-soft:#eaf1fd;
+  --ok:#067647; --part:#b54708; --no:#b42318; --na:#667085;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+html[dir=rtl] body{font-size:16px}
+button{font:inherit;cursor:pointer}
+a{color:var(--accent)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* header */
+header.top{background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;padding:18px 0 22px}
+.top .row{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.top h1{margin:0;font-size:24px;letter-spacing:.2px}
+.top .sub{opacity:.85;font-size:14px;margin-top:4px}
+.client{margin-top:10px;display:flex;align-items:center;gap:8px;font-size:14px}
+.client input{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:6px;padding:5px 9px;min-width:260px;font:inherit}
+.client input::placeholder{color:rgba(255,255,255,.6)}
+.lang{display:flex;border:1px solid rgba(255,255,255,.35);border-radius:8px;overflow:hidden}
+.lang button{background:transparent;color:#fff;border:0;padding:7px 14px;font-weight:600}
+.lang button.on{background:#fff;color:var(--navy)}
+
+/* summary */
+.summary{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:-14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.stat .n{font-size:24px;font-weight:700}
+.stat .l{font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+html[dir=rtl] .stat .l{text-transform:none;letter-spacing:0}
+.bar{height:8px;border-radius:99px;background:#e7ebf2;overflow:hidden;margin-top:8px;display:flex}
+.bar span{display:block;height:100%}
+
+/* toolbar */
+.toolbar{position:sticky;top:0;z-index:20;background:rgba(243,245,249,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin-top:16px}
+.toolbar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:10px;padding-bottom:10px}
+.search{flex:1 1 220px;min-width:200px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:13px;color:var(--ink);white-space:nowrap}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;font-size:13.5px;font-weight:600;color:var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:hover{filter:brightness(.97)}
+.toggle{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.domchips{display:flex;gap:6px;flex-wrap:wrap;width:100%}
+
+/* domains & cards */
+main{padding:10px 0 60px}
+section.dom{margin-top:26px}
+.domhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-bottom:2px solid var(--navy);padding-bottom:6px;margin-bottom:12px}
+.domhead h2{margin:0;font-size:19px;color:var(--navy)}
+.domhead .d{color:var(--muted);font-size:13.5px}
+.domhead .c{font-size:13px;color:var(--muted);white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;box-shadow:0 1px 2px rgba(16,24,40,.04);transition:box-shadow .15s}
+.card:hover{box-shadow:0 4px 14px rgba(16,24,40,.08)}
+.card.done{opacity:.72}
+.card.done .tl{text-decoration:line-through;text-decoration-color:rgba(6,118,71,.5)}
+.chead{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;user-select:none}
+.cid{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;font-weight:700;color:var(--navy);background:#eef2f8;border-radius:6px;padding:3px 7px;white-space:nowrap}
+.tl{flex:1;font-weight:600}
+.badges{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.b{font-size:12px;font-weight:700;border-radius:99px;padding:3px 9px;white-space:nowrap;border:1px solid transparent}
+.b.High{background:var(--high-soft);color:var(--high);border-color:#f6c7c1}
+.b.Medium{background:var(--med-soft);color:var(--med);border-color:#f7d9b4}
+.b.Low{background:var(--low-soft);color:var(--low);border-color:#bfe5cf}
+.b.u0{background:#fff;color:var(--imm);border-color:var(--imm)}
+.b.u1{background:#fff;color:var(--wk);border-color:var(--wk)}
+.b.u2{background:#fff;color:var(--mo);border-color:var(--mo)}
+.b.s-ok{background:var(--ok);color:#fff}
+.b.s-part{background:var(--part);color:#fff}
+.b.s-no{background:var(--no);color:#fff}
+.b.s-none{background:#eef1f5;color:var(--na)}
+.chev{width:18px;height:18px;transition:transform .2s;color:var(--muted);flex:none}
+.card.open .chev{transform:rotate(180deg)}
+.cbody{display:none;padding:0 16px 16px;border-top:1px solid var(--line)}
+.card.open .cbody{display:block}
+.lbl{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin:14px 0 6px}
+html[dir=rtl] .lbl{text-transform:none;letter-spacing:0;font-size:13px}
+.q{background:var(--accent-soft);border-inline-start:4px solid var(--accent);padding:10px 12px;border-radius:8px;font-size:15.5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}
+.kv{font-size:14px}
+.kv b{color:var(--muted);font-weight:600}
+.refs{display:flex;flex-wrap:wrap;gap:6px}
+.ref{position:relative;border:1px solid #c9d4e5;background:#f6f9fd;color:var(--navy);border-radius:7px;padding:4px 8px;font-size:12.5px;font-weight:600;direction:ltr}
+.ref small{font-weight:500;color:var(--muted)}
+.ref:hover{background:#e9f0fa}
+.ref .tip{display:none;position:absolute;z-index:30;bottom:calc(100% + 8px);left:0;width:340px;max-width:80vw;background:var(--navy);color:#fff;border-radius:8px;padding:10px 12px;font-size:12.5px;font-weight:400;line-height:1.45;text-align:left;box-shadow:0 10px 24px rgba(0,0,0,.2);white-space:normal}
+.ref:hover .tip,.ref:focus .tip{display:block}
+.tip em{display:block;color:#b9c7dc;font-style:normal;margin-top:6px;font-size:11.5px}
+ul.acts{list-style:none;padding:0;margin:0}
+ul.acts li{display:flex;gap:9px;align-items:flex-start;padding:6px 8px;border-radius:7px}
+ul.acts li:hover{background:#f7f9fc}
+ul.acts input{margin-top:4px;width:16px;height:16px;accent-color:var(--accent);flex:none}
+ul.acts li.chk span{color:var(--muted);text-decoration:line-through}
+.enh{font-size:11px;font-weight:700;color:var(--mo);background:var(--mo-soft);border-radius:4px;padding:1px 5px;margin-inline-end:5px}
+.just{color:#2f3a48}
+.status{display:flex;gap:6px;flex-wrap:wrap}
+.st{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 11px;font-size:13px;font-weight:600}
+.st.on.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.st.on.part{background:var(--part);border-color:var(--part);color:#fff}
+.st.on.no{background:var(--no);border-color:var(--no);color:#fff}
+textarea.notes{width:100%;min-height:58px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;font-size:14px;resize:vertical}
+.empty{text-align:center;color:var(--muted);padding:40px 0}
+
+/* modal */
+.ov{position:fixed;inset:0;background:rgba(11,31,58,.55);display:none;align-items:flex-start;justify-content:center;z-index:50;padding:40px 16px;overflow:auto}
+.ov.show{display:flex}
+.modal{background:#fff;border-radius:14px;max-width:760px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.modal.wide{max-width:1050px}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.mh h3{margin:0;font-size:18px;color:var(--navy)}
+.mb{padding:16px 18px}
+.x{border:0;background:#eef1f5;border-radius:8px;width:32px;height:32px;font-size:18px;line-height:1}
+.reftext{white-space:pre-line;background:#f7f9fc;border:1px solid var(--line);border-radius:8px;padding:12px;font-size:14px;direction:ltr;text-align:left}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:5px;padding:2px 7px;margin-bottom:8px}
+.tag.v{background:var(--low-soft);color:var(--low)} .tag.p{background:var(--med-soft);color:var(--med)} .tag.t{background:var(--mo-soft);color:var(--mo)}
+.reflinks{margin-top:10px;font-size:13.5px;direction:ltr;text-align:left}
+.related{margin-top:12px;font-size:13px;color:var(--muted)}
+table.rep{width:100%;border-collapse:collapse;font-size:13.5px}
+table.rep th,table.rep td{border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:top;text-align:start}
+table.rep th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;background:#f7f9fc}
+html[dir=rtl] table.rep th{text-transform:none;letter-spacing:0}
+table.rep ol{margin:0;padding-inline-start:18px}
+.repmeta{display:flex;flex-wrap:wrap;gap:16px;font-size:13.5px;color:var(--muted);margin-bottom:12px}
+.grp td{background:#f1f4f9;font-weight:700;color:var(--navy)}
+footer{color:var(--muted);font-size:12.5px;padding:20px 0 40px;border-top:1px solid var(--line)}
+
+@media (max-width:820px){.summary{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.chead{flex-wrap:wrap}.tl{flex-basis:100%;order:3}}
+@media print{
+  body{background:#fff}
+  body.printing-report > *:not(#ovReport){display:none!important}
+  body.printing-report #ovReport{position:static;display:block;background:#fff;padding:0}
+  body.printing-report .modal{box-shadow:none;max-width:none}
+  body.printing-report .noprint{display:none!important}
+  .toolbar,.lang,.btn,.x{display:none!important}
+  .card{break-inside:avoid}
+  .card .cbody{display:block}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="row">
+      <div>
+        <h1 data-t="title"></h1>
+        <div class="sub" data-t="subtitle"></div>
+        <div class="client"><span data-t="client"></span><input id="clientName" type="text" autocomplete="off"></div>
+      </div>
+      <div class="lang" role="group" aria-label="Language">
+        <button id="lEN" type="button">English</button><button id="lAR" type="button">العربية</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap"><div class="summary" id="summary"></div></div>
+
+<div class="toolbar">
+  <div class="wrap">
+    <input id="search" class="search" type="search">
+    <select id="riskF" class="btn" aria-label="Risk filter"></select>
+    <label class="toggle"><input id="hideDone" type="checkbox"> <span data-t="hideDone"></span></label>
+    <button class="btn" id="expandAll" type="button" data-t="expand"></button>
+    <button class="btn" id="collapseAll" type="button" data-t="collapse"></button>
+    <button class="btn primary" id="openReport" type="button" data-t="report"></button>
+    <button class="btn" id="resetAll" type="button" data-t="reset"></button>
+    <div class="domchips" id="domChips"></div>
+  </div>
+</div>
+
+<main class="wrap" id="main"></main>
+
+<div class="wrap"><footer id="foot"></footer></div>
+
+<div class="ov" id="ovRef" role="dialog" aria-modal="true"><div class="modal"><div class="mh"><h3 id="refTitle"></h3><button class="x" type="button" data-close aria-label="Close">×</button></div><div class="mb" id="refBody"></div></div></div>
+<div class="ov" id="ovReport" role="dialog" aria-modal="true"><div class="modal wide"><div class="mh"><h3 data-t="reportTitle"></h3><div class="noprint" style="display:flex;gap:8px"><button class="btn primary" id="printReport" type="button" data-t="print"></button><button class="x" type="button" data-close aria-label="Close">×</button></div></div><div class="mb" id="repBody"></div></div></div>
+
+<script src="data.js"></script>
+<script>
+(function(){
+'use strict';
+const D = window.AUDIT_DATA;
+const KEY = 'binf711-bank-audit-v1';
+const T = {
+ en:{title:'Cybersecurity Audit Checklist',subtitle:'Security posture assessment of a commercial bank: 32 controls across 7 functional domains',client:'Client:',clientPh:'Client organization name',
+   hideDone:'Hide completed',expand:'Expand all',collapse:'Collapse all',report:'Prioritized remediation report',reset:'Reset session',search:'Search items, controls or standards (e.g., MFA, 3.5.1, AC-6)…',
+   all:'All domains',allRisk:'All risk levels',section:'Section',risk:'Risk / Severity',urg:'Urgency',owner:'Responsible stakeholder',q:'Audit question (ask the client)',refs:'Standards & controls',acts:'Associated action items',just:'Justification',status:'Assessment outcome',notes:'Client response / outstanding issues',notesPh:'Record what the client said, evidence seen, or the outstanding gap…',
+   s_ok:'Compliant (completed)',s_part:'Partially compliant',s_no:'Non-compliant',s_none:'Not assessed',clear:'Clear',
+   stTotal:'Checklist items',stDone:'Completed',stOpen:'Open items',stHigh:'Open high-risk',stImm:'Open, immediate',
+   reportTitle:'Prioritized list of unresolved action items',print:'Print / Save as PDF',generated:'Generated',clientL:'Client',openCount:'Unresolved items',
+   rk:'#',rItem:'Item',rGap:'Security gap',rOut:'Outstanding action items',rOwner:'Owner',rNotes:'Client notes',allChecked:'All action items verified: confirm compliance with the client.',notAssessed:'not yet assessed',
+   noneOpen:'All items are marked as completed. There are no unresolved action items.',
+   verbatim:'Exact text (verbatim from the official publication)',para:'Summary in our own words (PCI DSS text is copyrighted; see the official document)',ttitle:'Control title as listed in Annex A (full control text is in the purchased standard)',note:'Reference document',
+   openDoc:'Open official source',openPdf:'Official PDF',usedIn:'Used in items',empty:'No items match the current filters.',
+   confirmReset:'Clear all statuses, checkmarks and notes for this session?',enh:'Enhancement',
+   foot:'Standards referenced: PCI DSS v4.0.1; NIST SP 800-53 Rev. 5 (Release 5.2.0); NIST Cybersecurity Framework 2.0; ISO/IEC 27001:2022 Annex A; NIST SP 800-57 Pt.1 Rev.5, 800-52 Rev.2, 800-77 Rev.1, 800-88 Rev.2, 800-193, 800-61 Rev.3; NIST IR 8320. Progress is saved in this browser only.'},
+ ar:{title:'قائمة تدقيق الأمن السيبراني',subtitle:'تقييم الوضع الأمني لبنك تجاري: 32 ضابطًا في 7 مجالات وظيفية',client:'العميل:',clientPh:'اسم الجهة العميلة',
+   hideDone:'إخفاء البنود المكتملة',expand:'توسيع الكل',collapse:'طي الكل',report:'تقرير المعالجة حسب الأولوية',reset:'إعادة ضبط الجلسة',search:'ابحث في البنود أو الضوابط أو المعايير (مثل MFA أو 3.5.1 أو AC-6)…',
+   all:'كل المجالات',allRisk:'كل مستويات الخطورة',section:'القسم',risk:'الخطورة',urg:'الأولوية الزمنية',owner:'الجهة المسؤولة',q:'سؤال التدقيق (يُطرح على العميل)',refs:'المعايير والضوابط',acts:'الإجراءات المرتبطة',just:'المبرر',status:'نتيجة التقييم',notes:'رد العميل / المشكلات القائمة',notesPh:'سجّل ما قاله العميل أو الدليل الذي رأيته أو الفجوة القائمة…',
+   s_ok:'ملتزم (مكتمل)',s_part:'ملتزم جزئيًا',s_no:'غير ملتزم',s_none:'لم يُقيَّم',clear:'مسح',
+   stTotal:'بنود القائمة',stDone:'مكتملة',stOpen:'بنود مفتوحة',stHigh:'مفتوحة عالية الخطورة',stImm:'مفتوحة وفورية',
+   reportTitle:'قائمة الإجراءات غير المنجزة مرتبة حسب الأولوية',print:'طباعة / حفظ PDF',generated:'تاريخ الإنشاء',clientL:'العميل',openCount:'البنود غير المنجزة',
+   rk:'#',rItem:'البند',rGap:'الفجوة الأمنية',rOut:'الإجراءات المتبقية',rOwner:'المسؤول',rNotes:'ملاحظات العميل',allChecked:'تم التحقق من جميع الإجراءات: أكّد الالتزام مع العميل.',notAssessed:'لم يُقيَّم بعد',
+   noneOpen:'جميع البنود مكتملة. لا توجد إجراءات غير منجزة.',
+   verbatim:'النص الحرفي من المنشور الرسمي (باللغة الإنجليزية)',para:'ملخص بصياغتنا (نص PCI DSS محمي بحقوق النشر، راجع الوثيقة الرسمية)',ttitle:'عنوان الضابط كما ورد في الملحق A (النص الكامل في المعيار المدفوع)',note:'وثيقة مرجعية',
+   openDoc:'فتح المصدر الرسمي',openPdf:'ملف PDF الرسمي',usedIn:'مستخدم في البنود',empty:'لا توجد بنود تطابق عوامل التصفية الحالية.',
+   confirmReset:'هل تريد مسح جميع النتائج والعلامات والملاحظات لهذه الجلسة؟',enh:'تحسين',
+   foot:'المعايير المرجعية: PCI DSS v4.0.1؛ NIST SP 800-53 Rev. 5 (الإصدار 5.2.0)؛ إطار NIST للأمن السيبراني 2.0؛ الملحق A من ISO/IEC 27001:2022؛ NIST SP 800-57 و800-52 و800-77 و800-88 و800-193 و800-61؛ NIST IR 8320. يُحفظ التقدم في هذا المتصفح فقط.'}
+};
+const ST = ['ok','part','no'];
+const URANK = Object.fromEntries(D.urg.map(u=>[u.en,u.rank]));
+const RRANK = Object.fromEntries(D.risk.map(r=>[r.en,r.rank]));
+const ULAB = Object.fromEntries(D.urg.map(u=>[u.en,u]));
+const RLAB = Object.fromEntries(D.risk.map(r=>[r.en,r]));
+const DOM = Object.fromEntries(D.domains.map(d=>[d.id,d]));
+
+let S = {lang:'en',status:{},acts:{},notes:{},hideDone:false,client:'',open:{},dom:'ALL',risk:'ALL',q:''};
+try{ const s = JSON.parse(localStorage.getItem(KEY)||'null'); if(s) S = Object.assign(S,s); }catch(e){}
+function save(){ try{ const {lang,status,acts,notes,hideDone,client} = S; localStorage.setItem(KEY, JSON.stringify({lang,status,acts,notes,hideDone,client})); }catch(e){} }
+
+const $ = s=>document.querySelector(s);
+const esc = s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const t = k=>T[S.lang][k];
+const L = ()=>S.lang;
+const isDone = id=>S.status[id]==='ok';
+const actsOf = id=>S.acts[id]||[];
+
+function refLabel(k){ const r=D.refs[k]; const short={'PCI DSS v4.0.1':'PCI DSS','NIST SP 800-53 Rev. 5':'NIST 800-53','NIST CSF 2.0':'NIST CSF','ISO/IEC 27001:2022 Annex A':'ISO 27001'}[r.std]; return short? short+' '+r.id.replace('Req. ','') : r.std; }
+function refSnippet(k){ const r=D.refs[k]; let s=(r.title?r.title+(r.text?': ':''):'')+(r.text||''); s=s.replace(/\s+/g,' ').trim(); return s.length>230? s.slice(0,227)+'…' : s; }
+
+function applyStatic(){
+  document.documentElement.lang = L(); document.documentElement.dir = L()==='ar'?'rtl':'ltr';
+  document.title = t('title') + (L()==='en'?' — Commercial Bank':' — بنك تجاري');
+  document.querySelectorAll('[data-t]').forEach(el=>{ el.textContent = t(el.dataset.t); });
+  $('#lEN').classList.toggle('on',L()==='en'); $('#lAR').classList.toggle('on',L()==='ar');
+  $('#search').placeholder = t('search'); $('#clientName').placeholder = t('clientPh'); $('#clientName').value = S.client||'';
+  $('#hideDone').checked = !!S.hideDone;
+  $('#riskF').innerHTML = `<option value="ALL">${esc(t('allRisk'))}</option>` + D.risk.map(r=>`<option value="${r.en}">${esc(r[L()])}</option>`).join('');
+  $('#riskF').value = S.risk;
+  $('#foot').textContent = t('foot');
+}
+
+function summary(){
+  const n=D.items.length, done=D.items.filter(i=>isDone(i.id)).length, open=n-done;
+  const openHigh=D.items.filter(i=>!isDone(i.id)&&i.risk==='High').length;
+  const openImm=D.items.filter(i=>!isDone(i.id)&&i.urg==='Immediate').length;
+  const part=D.items.filter(i=>S.status[i.id]==='part').length, no=D.items.filter(i=>S.status[i.id]==='no').length;
+  const pct=x=>(100*x/n).toFixed(1)+'%';
+  $('#summary').innerHTML = `
+   <div class="stat"><div class="n">${n}</div><div class="l">${esc(t('stTotal'))}</div><div class="bar"><span style="width:${pct(done)};background:var(--ok)"></span><span style="width:${pct(part)};background:var(--part)"></span><span style="width:${pct(no)};background:var(--no)"></span></div></div>
+   <div class="stat"><div class="n" style="color:var(--ok)">${done}</div><div class="l">${esc(t('stDone'))}</div></div>
+   <div class="stat"><div class="n">${open}</div><div class="l">${esc(t('stOpen'))}</div></div>
+   <div class="stat"><div class="n" style="color:var(--high)">${openHigh}</div><div class="l">${esc(t('stHigh'))}</div></div>
+   <div class="stat"><div class="n" style="color:var(--imm)">${openImm}</div><div class="l">${esc(t('stImm'))}</div></div>`;
+}
+
+function domChips(){
+  const c = [`<button type="button" class="chip ${S.dom==='ALL'?'on':''}" data-dom="ALL">${esc(t('all'))}</button>`]
+   .concat(D.domains.map(d=>{ const k=D.items.filter(i=>i.dom===d.id); const dn=k.filter(i=>isDone(i.id)).length; return `<button type="button" class="chip ${S.dom===d.id?'on':''}" data-dom="${d.id}">${esc(d[L()])} · ${dn}/${k.length}</button>`; }));
+  $('#domChips').innerHTML = c.join('');
+}
+
+function matches(it){
+  if(S.hideDone && isDone(it.id)) return false;
+  if(S.dom!=='ALL' && it.dom!==S.dom) return false;
+  if(S.risk!=='ALL' && it.risk!==S.risk) return false;
+  const q=S.q.trim().toLowerCase(); if(!q) return true;
+  const hay=[it.id,it.en.tldr,it.en.q,it.ar.tldr,it.ar.q,it.en.act.join(' '),it.ar.act.join(' '),it.refs.map(k=>refLabel(k)+' '+D.refs[k].std+' '+D.refs[k].id+' '+(D.refs[k].title||'')).join(' ')].join(' ').toLowerCase();
+  return hay.includes(q);
+}
+
+const CHEV = '<svg class="chev" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4z"/></svg>';
+
+function card(it){
+  const c=it[L()], st=S.status[it.id]||'none', a=actsOf(it.id), u=ULAB[it.urg], r=RLAB[it.risk];
+  const stLab={ok:t('s_ok'),part:t('s_part'),no:t('s_no'),none:t('s_none')}[st];
+  const acts=c.act.map((x,i)=>{ const isEnh=/^(Enhancement:|تحسين:)/.test(x); const txt=x.replace(/^(Enhancement:|تحسين:)\s*/,''); return `<li class="${a[i]?'chk':''}"><input type="checkbox" data-act="${it.id}" data-i="${i}" ${a[i]?'checked':''} aria-label="${esc(txt)}"><span>${isEnh?`<span class="enh">${esc(t('enh'))}</span>`:''}${esc(txt)}</span></li>`; }).join('');
+  const refs=it.refs.map(k=>{ const R=D.refs[k]; const tag={verbatim:t('verbatim'),para:t('para'),title:t('ttitle'),note:t('note')}[R.tt]; return `<button type="button" class="ref" data-ref="${esc(k)}">${esc(refLabel(k))}<span class="tip"><b>${esc(R.std)} ${esc(R.id)}</b><br>${esc(refSnippet(k))}<em>${esc(tag)}</em></span></button>`; }).join('');
+  return `<article class="card ${S.open[it.id]?'open':''} ${st==='ok'?'done':''}" id="c-${it.id}">
+   <div class="chead" data-toggle="${it.id}" role="button" tabindex="0" aria-expanded="${!!S.open[it.id]}">
+     <span class="cid">${it.id}</span><span class="tl">${esc(c.tldr)}</span>
+     <span class="badges"><span class="b ${it.risk}">${esc(t('risk').split(' /')[0])}: ${esc(r[L()])}</span><span class="b u${u.rank}">${esc(u[L()])}</span><span class="b s-${st}">${esc(stLab)}</span></span>${CHEV}
+   </div>
+   <div class="cbody">
+     <div class="lbl">${esc(t('q'))}</div><div class="q">${esc(c.q)}</div>
+     <div class="lbl">${esc(t('refs'))}</div><div class="refs">${refs}</div>
+     <div class="lbl">${esc(t('acts'))}</div><ul class="acts">${acts}</ul>
+     <div class="grid2" style="margin-top:12px">
+       <div class="kv" style="grid-column:1/-1"><b>${esc(t('section'))}:</b> ${esc(DOM[it.dom][L()])}</div>
+       <div class="kv"><b>${esc(t('risk'))}:</b> ${esc(r[L()])}</div>
+       <div class="kv"><b>${esc(t('urg'))}:</b> ${esc(u[L()])}</div>
+       <div class="kv" style="grid-column:1/-1"><b>${esc(t('owner'))}:</b> ${esc(c.owner)}</div>
+     </div>
+     <div class="lbl">${esc(t('just'))}</div><div class="just">${esc(c.just)}</div>
+     <div class="lbl">${esc(t('status'))}</div>
+     <div class="status">${ST.map(s=>`<button type="button" class="st ${s} ${st===s?'on':''}" data-st="${it.id}" data-v="${s}">${esc(t('s_'+s))}</button>`).join('')}<button type="button" class="st" data-st="${it.id}" data-v="none">${esc(t('clear'))}</button></div>
+     <div class="lbl">${esc(t('notes'))}</div><textarea class="notes" data-notes="${it.id}" placeholder="${esc(t('notesPh'))}">${esc(S.notes[it.id]||'')}</textarea>
+   </div></article>`;
+}
+
+function render(){
+  applyStatic(); summary(); domChips();
+  let html='';
+  D.domains.forEach(d=>{
+    const list=D.items.filter(i=>i.dom===d.id).filter(matches); if(!list.length) return;
+    const all=D.items.filter(i=>i.dom===d.id), dn=all.filter(i=>isDone(i.id)).length;
+    html+=`<section class="dom" id="d-${d.id}"><div class="domhead"><div><h2>${esc(d[L()])}</h2><div class="d">${esc(d[L()+'_desc'])}</div></div><div class="c">${dn}/${all.length} ${esc(t('stDone'))}</div></div>${list.map(card).join('')}</section>`;
+  });
+  $('#main').innerHTML = html || `<div class="empty">${esc(t('empty'))}</div>`;
+}
+
+function openRef(k){
+  const R=D.refs[k]; const tagCls={verbatim:'v',para:'p',title:'t',note:'t'}[R.tt]; const tag={verbatim:t('verbatim'),para:t('para'),title:t('ttitle'),note:t('note')}[R.tt];
+  const used=D.items.filter(i=>i.refs.includes(k)).map(i=>i.id).join(', ');
+  $('#refTitle').textContent = R.std + (R.id?' — '+R.id:'');
+  $('#refBody').innerHTML = `<span class="tag ${tagCls}">${esc(tag)}</span>
+    ${R.title?`<div style="font-weight:700;margin-bottom:6px;direction:ltr;text-align:left">${esc(R.title)}</div>`:''}
+    ${R.text?`<div class="reftext">${esc(R.text.replace(/^\s+/gm,''))}</div>`:''}
+    <div class="reflinks"><a href="${esc(R.url)}" target="_blank" rel="noopener">${esc(t('openDoc'))} ↗</a>${R.url2?` · <a href="${esc(R.url2)}" target="_blank" rel="noopener">${esc(t('openPdf'))} ↗</a>`:''}</div>
+    <div class="related">${esc(t('usedIn'))}: ${esc(used)}</div>`;
+  $('#ovRef').classList.add('show');
+}
+
+function report(){
+  const open=D.items.filter(i=>!isDone(i.id)).sort((a,b)=>URANK[a.urg]-URANK[b.urg]||RRANK[a.risk]-RRANK[b.risk]||a.id.localeCompare(b.id));
+  const now=new Date(); const date=now.toLocaleString(L()==='ar'?'ar-EG':'en-GB');
+  let rows='', n=0, cur='';
+  open.forEach(it=>{
+    const c=it[L()], a=actsOf(it.id), u=ULAB[it.urg], st=S.status[it.id]||'none';
+    if(cur!==it.urg){ cur=it.urg; rows+=`<tr class="grp"><td colspan="6">${esc(t('urg'))}: ${esc(u[L()])}</td></tr>`; }
+    const outs=c.act.map((x,i)=>a[i]?null:x).filter(Boolean);
+    rows+=`<tr><td>${++n}</td><td><b>${it.id}</b><br><span class="b ${it.risk}">${esc(RLAB[it.risk][L()])}</span><br><small>${esc(DOM[it.dom][L()])}</small></td>
+      <td><b>${esc(c.tldr)}</b><br><small>${esc({ok:t('s_ok'),part:t('s_part'),no:t('s_no'),none:t('notAssessed')}[st])}</small></td>
+      <td>${outs.length?'<ol>'+outs.map(x=>`<li>${esc(x)}</li>`).join('')+'</ol>':esc(t('allChecked'))}</td>
+      <td>${esc(c.owner)}</td><td>${esc(S.notes[it.id]||'—')}</td></tr>`;
+  });
+  $('#repBody').innerHTML = `<div class="repmeta"><span><b>${esc(t('clientL'))}:</b> ${esc(S.client||'—')}</span><span><b>${esc(t('generated'))}:</b> ${esc(date)}</span><span><b>${esc(t('openCount'))}:</b> ${open.length} / ${D.items.length}</span></div>`
+   + (open.length?`<table class="rep"><thead><tr><th>${esc(t('rk'))}</th><th>${esc(t('rItem'))}</th><th>${esc(t('rGap'))}</th><th>${esc(t('rOut'))}</th><th>${esc(t('rOwner'))}</th><th>${esc(t('rNotes'))}</th></tr></thead><tbody>${rows}</tbody></table>`:`<div class="empty">${esc(t('noneOpen'))}</div>`);
+  $('#ovReport').classList.add('show');
+}
+
+// events
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-toggle]'); if(g){ const id=g.dataset.toggle; S.open[id]=!S.open[id]; const el=document.getElementById('c-'+id); el.classList.toggle('open',S.open[id]); g.setAttribute('aria-expanded',S.open[id]); return; }
+  const r=e.target.closest('[data-ref]'); if(r){ openRef(r.dataset.ref); return; }
+  const s=e.target.closest('[data-st]'); if(s){ const id=s.dataset.st,v=s.dataset.v; if(v==='none') delete S.status[id]; else S.status[id]=v; save(); S.open[id]=true; const y=window.scrollY; render(); window.scrollTo(0,y); return; }
+  const d=e.target.closest('[data-dom]'); if(d){ S.dom=d.dataset.dom; render(); return; }
+  if(e.target.closest('[data-close]')||e.target.classList.contains('ov')){ document.querySelectorAll('.ov').forEach(o=>o.classList.remove('show')); return; }
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape') document.querySelectorAll('.ov').forEach(o=>o.classList.remove('show'));
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-toggle]')){ e.preventDefault(); e.target.click(); }
+});
+document.addEventListener('change',e=>{
+  if(e.target.matches('[data-act]')){ const id=e.target.dataset.act,i=+e.target.dataset.i; const a=(S.acts[id]=S.acts[id]||[]); a[i]=e.target.checked; save(); e.target.closest('li').classList.toggle('chk',e.target.checked); }
+});
+document.addEventListener('input',e=>{ if(e.target.matches('[data-notes]')){ S.notes[e.target.dataset.notes]=e.target.value; save(); } });
+$('#lEN').onclick=()=>{S.lang='en';save();render();};
+$('#lAR').onclick=()=>{S.lang='ar';save();render();};
+$('#search').oninput=e=>{S.q=e.target.value; render(); $('#search').focus();};
+$('#riskF').onchange=e=>{S.risk=e.target.value; render();};
+$('#hideDone').onchange=e=>{S.hideDone=e.target.checked; save(); render();};
+$('#clientName').oninput=e=>{S.client=e.target.value; save();};
+$('#expandAll').onclick=()=>{D.items.forEach(i=>S.open[i.id]=true); render();};
+$('#collapseAll').onclick=()=>{S.open={}; render();};
+$('#openReport').onclick=report;
+$('#printReport').onclick=()=>{ document.body.classList.add('printing-report'); window.print(); setTimeout(()=>document.body.classList.remove('printing-report'),300); };
+$('#resetAll').onclick=()=>{ if(confirm(t('confirmReset'))){ S.status={};S.acts={};S.notes={}; save(); render(); } };
+render();
+})();
+</script>
+</body>
+</html>
